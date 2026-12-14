@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+    return [
+        {
+        params: { path: undefined },
+        props: { titre: 'Accueil documentationn' },
+        },
+        {
+        params: { path: 'installation' },
+        props: { titre: 'Installation du bazard !' }
+        },
+        {
+        params: { path: 'guide/demarrage' },
+        props: { titre: 'Guide pour démarrer le bazard !' }      
+        },
+        {
+        params: { path: 'guide/avance/astuce'},
+        props: { titre: 'Guide avancé pour les astuce du bazard !' }
+        }
+    ];
+}
+
+const { path } = Astro.params;
+const { titre } = Astro.props;
+---
+
+<BaseLayout titre={titre}>
+    
+    {path === undefined && 
+        <p>Chemin de la page : / </p>
+        <ul>
+            <li><a href="/docs/installation">Installation du bazard !</a></li>
+            <li><a href="/docs/guide/demarrage">Guide pour démarrer le bazard !</a></li>
+            <li><a href="/docs/guide/avance/astuce">Guide avancé pour les astuce du bazard !</a></li>
+        </ul>
+    }
+    {path !== undefined && 
+        <p>Chemin de la page : {path} </p>
+        <a href="/docs">Accueil de la documentation</a>
+    }
+</BaseLayout>

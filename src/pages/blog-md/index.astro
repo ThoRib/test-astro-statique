@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, getEntry } from "astro:content";
+const articles = (await getCollection("blog", ({ data }) => import.meta.env.PROD ? !data.draft : true)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const articleMois = await getEntry("blog", "deuxieme-md");
+
+//console.log(articles);
+---
+
+<BaseLayout titre="Nos articles MD">
+    { articleMois && 
+        <h3><a href={`/blog-md/${articleMois.id}`}>Article du mois : {articleMois.data.title}</a></h3>
+    }
+    {articles.map((article) => (
+        <Fragment>
+            <a href={`/blog-md/${article.id}`}>{article.data.title }</a>
+            <p>{article.data.description}</p>
+            <p>date de publication : {article.data.pubDate.toLocaleDateString("fr-FR")}</p>
+            {article.data.updatedDate && 
+                <p>date de modification : {article.data.updatedDate.toLocaleDateString("fr-FR")}</p>
+            }
+            <p>Catégorie : {article.data.categorie}</p>
+        </Fragment>
+    ))}
+</BaseLayout>
+
+<style>
+    a {
+        display: block;
+        margin: 10px 0;
+    }
+</style>

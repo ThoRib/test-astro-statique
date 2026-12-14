@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Compteur from '../components/Compteur.astro';
+import CompteurNew from '../components/CompteurNew.astro';
+import CompteurVue from '../components/CompteurVue.vue';
+---
+
+
+<BaseLayout titre="Exercice 1 - Interactif JS">
+    <div class="compteurs">
+        <div>
+            <h2>JS standard</h2>
+            <Compteur depart={0} libelle="Valeur du compteur n°1" />
+            <Compteur depart={23} libelle="Valeur du compteur n°2" />
+            <Compteur depart={-5} libelle="Valeur du compteur n°3" />
+        </div>
+        <div>
+            <h2>Élément personnalisé</h2>
+            <CompteurNew depart={-2} libelle="Valeur du compteur n°1" />
+            <CompteurNew depart={-12} libelle="Valeur du compteur n°2" />
+            <CompteurNew depart={5} libelle="Valeur du compteur n°3" />
+        </div>
+        <div>
+            <h2>Vue.js</h2>
+            <CompteurVue client:load depart={7} libelle="Valeur du compteur n°1" />
+            <CompteurVue client:load depart={-5} libelle="Valeur du compteur n°2" />
+            <CompteurVue client:load depart={11} libelle="Valeur du compteur n°3" />
+        </div>
+    </div>
+
+    <style>
+        .compteurs {
+            display: flex;
+            flex-direction: row;
+            gap: 60px;
+            justify-content: center;
+            
+        }
+        .compteurs > div {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        h2 {
+            text-align: center;
+            color: darkslategrey;
+            font-size: 16px;
+        }
+    </style>
+</BaseLayout>
+
+

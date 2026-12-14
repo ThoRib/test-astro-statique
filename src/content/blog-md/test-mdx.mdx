@@ -1,0 +1,36 @@
+---
+title: Article avec MDX
+description: Un article pour tester MDX
+pubDate: 2026-11-07
+categorie: Technologie
+tags: [MDX]
+---
+
+import Carte from "../../components/Carte.astro";
+import Encadre from "../../components/Encadre.astro";
+
+export const invite = "Alice";
+
+## Introduction à MDX avec {invite}
+
+Voici le **contenu** de l'article, en Mardown / MDX
+
+- un truc de la liste
+- un autre truc de la liste
+
+<Carte titre="Une carte MDX" description="Ceci est une carte MDX" bgColor="chartreuse" />
+
+<Encadre titre="Un encadré MDX" description="Ceci est un encadré MDX">
+    <p slot="dernier">Ce paragraphe est dans le dernier slot de l'encadré, il est réservé à {invite}</p>
+</Encadre>
+
+<h2>test balise details en HTML date la</h2>
+
+<details>
+  <summary>Configuration requise</summary>
+  <p>
+    Nécessite un ordinateur équipé d'un système d'exploitation. L'ordinateur
+    doit disposer d'une mémoire et, idéalement, d'un stockage à long terme. Un
+    dispositif d'entrée ainsi qu'un dispositif de sortie sont recommandés.
+  </p>
+</details>

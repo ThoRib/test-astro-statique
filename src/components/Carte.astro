@@ -1,0 +1,40 @@
+---
+interface Props {
+	titre: string;
+	description?: string;
+	bgColor?: string;
+    class?: string;
+    test?: string;
+    chose?: string;
+}
+
+const { bgColor = "white", titre, description = "Blah blah blah", class: className, test, ...all } = Astro.props;
+
+//console.log(Astro.props);
+---
+<div style={`background-color : ${bgColor}`} class={className} {...all}>
+    <h3>{titre}</h3>
+    <p>{description}</p>
+    <p>{test}</p>
+</div>
+
+<style>
+    div {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        border : 2px solid gray;
+        border-radius : 15px;
+        padding : 25px;
+        margin : 15px;
+        max-width: 200px;
+    }
+    h3 {
+        font-family: serif;
+        font-weight: bold;
+        font-size: 22px;
+        background-color: pink;
+        color: purple;
+    }
+</style>
+

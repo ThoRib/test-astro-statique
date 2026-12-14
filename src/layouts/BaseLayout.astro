@@ -1,0 +1,60 @@
+---
+import { PUBLIC_NOM_SITE } from "astro:env/client";
+import "../styles/global.css";
+interface Props {
+    titre: string;
+}
+const { titre } = Astro.props;
+---
+
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{titre}</title>
+        <style>
+            body {
+                background-color: cornsilk;
+            }
+            header {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                align-items: stretch;
+                padding: 25px;
+            }
+            .nav-button {
+                text-decoration: none;
+                color: lime;
+                font-weight: bold;
+                font-size: 1.2rem;
+                background-color: orangered;
+                padding: 10px 20px;
+                border-radius: 5px;
+            }
+            h1 {
+                text-align: center;
+                color: darkorange;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <a class="nav-button" href="/">Accueil</a>
+            <a class="nav-button" href="/contact">Contact</a>
+            <a class="nav-button" href="/blog-js">Blog JS</a>
+            <a class="nav-button" href="/blog-md">Blog MD</a>
+            <a class="nav-button" href="/docs">Docs</a>
+            <a class="nav-button" href="/interactif-js">Interactif JS</a>
+            <a class="nav-button" href="/heure-statique">Heure statique</a>
+        </header>
+        <h1>{titre}</h1>
+        <slot />
+        <footer>
+            <p>Copyright © 2026 par {PUBLIC_NOM_SITE}</p>
+        </footer>
+    </body>
+</html>

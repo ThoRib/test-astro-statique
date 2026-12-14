@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Carte from "../components/Carte.astro";
+import Encadre from "../components/Encadre.astro";	
+
+const articles = [
+	{
+		titre : "Super",
+		description : "Une carte pour faire un premier essais",
+		couleur : "orange",
+		publish : true
+	},
+	{
+		titre : "Génial",
+		description : "Une carte pour faire un deuxième essais",
+		couleur: "turquoise",
+		publish : false
+	},
+	{
+		titre : "Formidable",
+		description : "Une carte pour faire un troisième essais",
+		couleur: "yellow",
+		publish : true
+	}
+]
+const date = new Date();
+const truc = "un truc de plus pour voir !!";
+---
+
+<BaseLayout titre="Exercice 1">
+
+<ul>
+{articles.map((article) => article.publish && <li>{article.titre}</li>)}
+</ul>
+
+<p>date : {date}</p>
+
+{articles.map((article) => <Carte titre={article.titre} description={article.description} bgColor={article.couleur} test={truc} chose="chose en plus"/>)}
+
+<Carte description="Carte spécialement mise en avant" bgColor="lightblue" titre="Vachement bien" class="carte-speciale" />
+
+<Encadre>
+	<!-- <div slot="avant" class="apres"><h3>Slot avant tout, mais ajouté après !!</h3></div> -->
+	<p slot="premier">Je suis un texte dans un encadré, ajouté le {date}</p>
+	<Fragment slot="deuxieme">
+		<p>Je suis un autre texte dans un encadré</p>
+		<p>Je suis encore un autre texte dans un encadré</p>
+		<p>Je suis encore et encore et encore un autre texte dans un encadré</p>
+	</Fragment>
+	<Carte slot="dernier" titre="Slot" description="Une carte dans un slot !!" />
+</Encadre>	
+
+<style>
+    h3 {
+        color: darkorange;
+    }
+	.carte-speciale {
+		outline: 5px dashed darkorange;
+	}
+</style>
+
+</BaseLayout>

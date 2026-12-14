@@ -1,0 +1,10 @@
+---
+let visites = Astro.cookies.get("visites")?.number() ?? 0;
+visites = Number.isNaN(visites) ? 0 : visites + 1;
+Astro.cookies.set("visites", String(visites), { path: "/" });
+---
+
+<div>
+    <h3>Ici, un îlot serveur !!</h3>
+    { visites > 0 ? <p>D'après le calcul fait par le serveur, tu es venu { visites } fois !!</p> : <p>Bienvenue pour ta première visites !!</p> }
+</div>

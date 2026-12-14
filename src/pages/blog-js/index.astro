@@ -1,0 +1,18 @@
+---
+import { articles } from "../../data/articles.js";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+---
+
+<BaseLayout titre="Nos articles JS">
+    {articles.map((article) => (
+        <a href={`/blog-js/${article.slug}`}>{article.title}</a>
+    ))}
+</BaseLayout>
+
+<style>
+    a {
+        display: block;
+        margin: 10px 0;
+    }
+</style>

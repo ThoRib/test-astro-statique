@@ -1,0 +1,22 @@
+---
+import { articles } from "../../data/articles.js";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+    //console.log("dans le getStaticPaths");
+    return articles.map((article) => ({
+        params: { slug: article.slug },
+        props: { title: article.title, content: article.content },
+    }));
+}
+
+//console.log("dans le frontmatter");
+
+const { slug } = Astro.params;
+const { title, content } = Astro.props;
+---
+
+<BaseLayout titre={title}>
+    <p>{content}</p>
+    <a href="/blog-js">Retour à la liste des articles</a>
+</BaseLayout>

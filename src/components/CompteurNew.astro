@@ -1,0 +1,84 @@
+---
+interface Props {
+    depart: number;
+    libelle: string;
+}
+
+const { depart, libelle } = Astro.props;
+---
+
+<compteur-new data-depart={depart}>
+    <p>{libelle} : <span>{depart}</span></p>
+    <div>
+        <button class="plus">+</button>
+        <button class="moins">-</button>
+        <button class="init">Init</button>
+    </div>
+</compteur-new>
+
+<style>
+    compteur-new {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        border: 2px solid gray;
+        border-radius: 15px;
+        padding: 0 15px 15px 15px;
+        background-color: #f0f0f0;
+    }
+    compteur-new > div {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+    button {
+        cursor: pointer;
+    }
+    .max {
+        color: red;
+    }
+</style>
+
+<script>
+    class CompteurNew extends HTMLElement {
+        connectedCallback() {
+            const span = this.querySelector("span");
+            const plus = this.querySelector(".plus");
+            const moins = this.querySelector(".moins");
+            const init = this.querySelector(".init");
+            const depart = Number(this.dataset.depart);
+
+            let currentValue = depart;
+
+            plus?.addEventListener("click", () => {
+                currentValue++;
+                if (span) span.textContent = String(currentValue);
+                redMax();
+            });
+
+            moins?.addEventListener("click", () => {
+                currentValue--;
+                if (span) span.textContent = String(currentValue);
+                redMax();
+            });
+
+            init?.addEventListener("click", () => {
+                currentValue = depart;
+                if (span) span.textContent = String(currentValue);
+                redMax();
+            });
+
+            function redMax() {
+                if (currentValue > 10 || currentValue < -10) {
+                    span?.classList.add("max");
+                } else {
+                    span?.classList.remove("max");
+                }
+            }
+            redMax();
+        }
+    }
+    customElements.define("compteur-new", CompteurNew);
+</script>

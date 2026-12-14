@@ -1,0 +1,23 @@
+---
+---
+<div>
+    <slot name="avant">
+        <h3>Slot avant toute chose, par défaut !!</h3>
+    </slot>
+    <p>je m'intercale après l'avant tout !</p>
+    <slot name="premier"/>
+    <p>Je suis entre deux slots</p>
+    <slot name="deuxieme"/>
+    <slot name="dernier" />     
+</div>
+
+<style>
+    div :global(p) {
+        font-family: sans-serif;
+        text-decoration: underline;
+        color: darkslategrey;
+    }
+    h3 {
+        color: turquoise;
+    }
+</style>
