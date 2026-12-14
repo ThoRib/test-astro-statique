@@ -1,0 +1,11 @@
+// Wrangler configuration file for Astro projects on Cloudflare Workers. For more information, see:
+// https://docs.astro.build/en/guides/deploy/cloudflare-workers/#wrangler
+{
+  "name": "test-astro-statique",
+  // Set this to today's date
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
